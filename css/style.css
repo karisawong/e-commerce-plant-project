@@ -1,0 +1,437 @@
+/*setting the grid container rows and columns*/
+.grid-container
+{
+	display: grid;
+	grid-template-columns: minmax(0, 3em) minmax(0, 3fr) minmax(0, 3em);
+
+	/*auto allows for rows to auto adjust around content*/
+	grid-template-rows: auto auto auto auto auto;
+	min-height: 100vh;
+}
+
+
+/*imported font*/
+@font-face{
+	font-family: "customFont";
+	src: url("../fonts/outfit.ttf.ttf") format('truetype');
+}
+
+.nav-bar {
+	grid-column: 1 / -1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0px 10px;
+	font-family: sans-serif;
+	background: #b5d59f;
+	min-height: 50px;
+}
+
+
+/* set the navigation bar links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 60px;                    
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+/*changes link color when hovering*/
+.nav-links li a:hover {
+  color: #2B4D1B;
+  transition: color 0.3s;
+}
+
+
+.nav-links li a {
+	text-decoration: none;
+	color: darkgreen;
+	font-size: 18px;
+	font-family: "customFont";
+}
+
+/*sets utility format*/
+.utility{
+	display: flex;
+	padding: 30px;
+	gap: 25px;
+}
+
+/*setting logo features*/
+.logo {
+	font-size: 35px;
+	text-decoration: none;
+	color: black;
+	font-family: "customFont", sans-serif;
+	padding-left: 20px;
+}
+
+/*following sets nav bar items to stack in centered columns when screen max width is 768px*/
+@media (max-width: 768px) {
+   .nav-bar {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .utility {
+    margin-top: 10px;
+  }
+}
+
+
+@media (max-width: 480px) {
+	.nav-links {
+		gap: 10px;
+		font-size: 0.9rem;
+	}
+	.utility img {
+    width: 20px;
+  }
+  .logo {
+    font-size: 1.5rem;
+  }
+}
+
+
+
+/*following sets sizing and colour of sidebars*/
+.sidebar-left {
+	grid-column: 1;
+	grid-row: 4 / 5;
+	padding: 20px;
+	background-color: #ecfadc;
+}
+
+.sidebar-right {
+	grid-column: 3;
+	grid-row: 4 / 5;
+	padding: 20px;
+	background-color: #ecfadc;
+}
+
+
+/*following sets the content row 1 as a flex container*/
+.content-row1 {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	flex-direction: column;
+	/*stretched across whole viewport*/
+	grid-column: 1 / -1;
+	grid-row: 2;
+	
+  font-size: 20px;
+  font-family: sans-serif;
+  line-height: 1.5;
+  font-weight: bold;
+  padding: 0px;
+	}
+
+/*following contains the banner text and button*/
+.banner-container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+
+	width: 100%;
+	min-height: 60vh;
+	height: auto;
+	/*setting background banner image*/
+	background-image: url('../images/banner.jpg');
+	background-size: cover;
+	background-repeat: no-repeat;
+}
+
+/*setting banner text background for better visibility*/
+.banner-text {
+	text-align: center;
+	color: white;
+	background-color: rgba(0, 0, 0, 0.5);
+	padding: 20px 40px;
+	display: flex;
+	flex-direction: column;
+	gap: 0px;
+	border-radius: 10px;
+	font-family: "customFont";
+}
+
+.banner-text p {
+	font-weight: 300;
+}
+
+/*styling the banner button which links to plants html page*/
+.banner-button {
+  margin-top: 20px;           
+  padding: 12px 30px;         
+  font-size: 18px;            
+  font-weight: bold;
+  color: white;               
+  background-color: #59772F;  
+  border: none;
+  border-radius: 8px;         
+  cursor: pointer;
+  transition: background 0.3s;
+  text-decoration: none;
+}
+
+/*changes button colour when hovering*/
+.banner-button:hover {
+  background-color: #2B4D1B;  
+}
+
+
+/*tablets*/
+@media (max-width: 768px) {
+	.banner-container {
+		min-height: 50vh;
+	}
+}
+
+/*mobile*/
+@media (max-width: 480px) {
+	.banner-container {
+		min-height: 40vh;
+	}
+}
+
+
+
+/*following sets flex container for content row 2*/
+.content-row2{
+	display: flex;
+	grid-column: 2;
+	grid-row: 3;
+	/*centers content vertically and horizontally*/
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	flex-direction: column;
+
+	padding: 20px;
+	line-height: 1.9;
+	font-weight: bold;
+	background-color: white;
+}
+
+/*styling header*/
+.content-row2 h2 {
+  font-family: "customFont";
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: black;
+  padding: 10px 20px;
+}
+
+/*following contains image panels and text into flex container*/
+.plant-collections {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  /*wrap ensures responsiveness*/
+  flex-wrap: wrap; 
+  margin: 0;
+  padding: 0;
+  align-items: flex-start;
+}
+
+/*following for each individual panel*/
+.plant-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 200px;
+  max-width: 250px;
+  width: 200px; 
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-decoration: none;
+}
+
+/*setting image sizing and style*/
+.plant-panel img {
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.plant-panel p {
+  margin-top: 8px;
+  font-weight: 500;
+  text-align: center;
+  font-family: "customFont";
+  color: darkgreen;
+}
+
+/*changes colour and position upon hover*/
+.plant-panel:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+  border-radius: 10px;
+}
+
+/*tablets*/
+@media (max-width: 768px) {
+	.banner-container {
+		min-height: 50vh;
+	}
+	.plant-panel img{
+		height: 160px;
+	}
+}
+
+/*mobile*/
+@media (max-width: 480px) {
+	.banner-container {
+		min-height: 40vh;
+	}
+}
+
+
+
+/*following sets flex container for content row 3*/
+.content-row3 {
+	display: flex;
+	grid-column: 2;
+	grid-row: 4;
+	flex-direction: column;
+
+	padding: 20px;
+	line-height: 1.9;
+	font-weight: bold;
+	background-color: #ecfadc;
+	font-family: "customFont";
+}
+
+/*contains the text and image*/
+.review-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; 
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.review-text {
+  flex: 1 1 400px;
+}
+
+.review-text h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+/*styling quotes*/
+blockquote {
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #333;
+  border-left: 4px solid #6ca16e; 
+  padding-left: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/*styling read all reviews button*/
+.review-button {
+  background-color: white;
+  text-decoration: none;
+  color: darkgreen;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+  font-family: "customFont";
+}
+
+/*changes button colour upon hovering*/
+.review-button:hover {
+  background-color: #f6f6f6;
+}
+
+.review-image {
+  flex: 1 1 350px;
+  text-align: center;
+}
+
+.review-image img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+
+
+
+
+
+
+/*following sets flex container for footer into 4 columns*/
+.footer {
+	grid-column: 1 / -1;
+	grid-row: 5;
+	display: flex;
+	/*flex so its responsive*/
+	flex-wrap: wrap;
+	padding: 30px 20px;
+	min-height: 200px;
+	column-count: 4;
+	background: #aabc77;
+}
+
+.footer-column {
+	flex: 1 1 200px;
+	margin: 20px;
+}
+
+/*styling footer content*/
+.footer-column p {
+	font-size: 16px;
+	line-height: 1.6;
+	font-family: "customFont";
+}
+
+.footer-column h4 {
+	font-weight: normal;
+	color: rgba(0, 0, 0, 0.5);
+	font-family: "customFont";
+}
+
+/*tablet*/
+@media (max-width: 768px) {
+	.footer-column{
+		flex: 1 1 45%;
+	}
+}
+
+/*mobile*/
+@media (max-width: 480px) {
+	.footer-column{
+		flex: 1 1 100%;
+	}
+}
+
+
+/*allows the content to reach edges of viewport*/
+body {
+	margin: 0;
+	padding: 0;
+}
+
+
+
+

@@ -1,0 +1,342 @@
+/*setting the grid container rows and columns*/
+.grid-container
+{
+	display: grid;
+	grid-template-columns: minmax(0, 3em) minmax(0, 3fr) minmax(0, 3em);
+
+	/*auto allows for rows to auto adjust around content*/
+	grid-template-rows: auto auto auto;
+	min-height: 100vh;
+}
+
+
+/*imported font*/
+@font-face{
+	font-family: "customFont";
+	src: url("../fonts/outfit.ttf.ttf") format('truetype');
+}
+
+.nav-bar {
+	grid-column: 1 / -1;
+	grid-row: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0px 10px;
+	font-family: sans-serif;
+	background: #b5d59f;
+	min-height: 50px;
+}
+
+
+/* set the navigation bar links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 60px;                    
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+/*changes link color when hovering*/
+.nav-links li a:hover {
+  color: #2B4D1B;
+  transition: color 0.3s;
+}
+
+
+.nav-links li a {
+	text-decoration: none;
+	color: darkgreen;
+	font-size: 18px;
+	font-family: "customFont";
+}
+
+/*sets utility format*/
+.utility{
+	display: flex;
+	padding: 30px;
+	gap: 25px;
+}
+
+/*setting logo features*/
+.logo {
+	font-size: 35px;
+	text-decoration: none;
+	color: black;
+	font-family: "customFont", sans-serif;
+	padding-left: 20px;
+}
+
+/*following sets nav bar items to stack in centered columns when screen max width is 768px*/
+@media (max-width: 768px) {
+   .nav-bar {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .utility {
+    margin-top: 10px;
+  }
+}
+
+
+@media (max-width: 480px) {
+	.nav-links {
+		gap: 10px;
+		font-size: 0.9rem;
+	}
+	.utility img {
+    width: 20px;
+  }
+  .logo {
+    font-size: 1.5rem;
+  }
+}
+
+
+
+/*following sets sizing and colour of sidebars*/
+.sidebar-left {
+	grid-column: 1;
+	grid-row: 2 / 3;
+	padding: 0px;
+}
+
+.sidebar-right {
+	grid-column: 3;
+	grid-row: 2 / 3;
+	padding: 0px;
+}
+
+
+
+
+
+/*following contains the filters and images in a grid format*/
+.content-row1 {
+	display: grid;
+	grid-template-columns: 1fr 3fr;
+	gap: 2rem;
+	padding: 2rem;
+	font-family: "customFont";
+	flex-wrap: wrap;
+	align-items: start;
+}
+
+/*the following sets the left side: filters*/
+/*following contains the filter buttons in a flex box*/
+.filters {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.filters h3 {
+	font-weight: normal;
+}
+
+/*styling each filter*/
+.filter {
+	background-color: #9abf80;
+	color: black;
+	border: none;
+	padding: 10px;
+	text-align: left;
+	cursor: pointer;
+	border-radius: 8px;
+	font-family: "customFont";
+	transition: background 0.3s;
+}
+
+/*changes colour upon hover*/
+.filter:hover {
+	background-color: #668c4a;
+}
+
+/*set the buttons in a flex box column*/
+.filter-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+
+.filter, .filter-actions button {
+	font-size: 1rem;
+}
+
+
+/*setting the action buttons in a flex box*/
+.filter-actions {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	width: 50%;
+}
+
+/*setting button style and hover colour*/
+.search-btn,
+.clear-btn {
+	background-color: #ecfadc;
+	border: none;
+	padding: 10px;
+	cursor: pointer;
+	border-radius: 8px;
+	font-family: "customFont";
+	transition: background 0.3s;
+}
+
+.search-btn:hover,
+.clear-btn:hover {
+	background-color: #b5d59f;
+}
+
+
+/*the following sets the right side: products*/
+/*following contains the product images in grid container*/
+.products {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1.5rem;
+	text-align: center;
+}
+
+.product {
+	cursor: pointer;
+	transition: transform 0.3s, box-shadow 0.3s;
+
+	width: 100%;
+	position: relative;
+	overflow: hidden;
+}
+
+.product:hover {
+	transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+  border-radius: 10px
+}
+
+/*styling product images into squares*/
+.product img {
+	border-radius: 12px;
+	object-fit: cover;
+
+	aspect-ratio: 1/1;
+	width: 100%;
+	
+}
+
+.product p {
+	margin: 0;
+	text-align: center;
+	font-size: 1rem;
+}
+
+
+/*styling the next page button and aligning to bottom right of page*/
+.next-page {
+	grid-column: 2;
+	justify-self: end;
+	align-self: end;
+	background-color: #ecfadc;
+	color: black;
+	border: none;
+	padding: 8px 12px;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: background 0.3s;
+	font-family: "customFont";
+	font-size: 1rem;
+}
+
+/*changing button colour upon hover*/
+.next-page:hover {
+	background-color: #b5d59f;
+}
+
+
+
+/*responsive by stacking columns and adjusting button sizes on smaller screens*/
+@media (max-width: 768px) {
+	.content-row1 {
+		grid-template-columns: 1fr;
+	}
+	/*stretches filters across screen*/
+	.filter-actions {
+		width: 100%;
+		order: 1;
+	}
+	/*adjusts to show one product per row*/
+	.products {
+		grid-template-columns: 1fr;
+		order: 2;
+	}
+	/*places next page button to bottom of page*/
+	.next-page {
+		grid-column: 1;
+		grid-row: 3;
+	}
+}
+
+
+
+
+
+/*following sets flex container for footer into 4 columns*/
+.footer {
+	grid-column: 1 / -1;
+	grid-row: 3;
+	display: flex;
+	/*flex so its responsive*/
+	flex-wrap: wrap;
+	padding: 30px 20px;
+	min-height: 200px;
+	column-count: 4;
+	background: #aabc77;
+}
+
+.footer-column {
+	flex: 1 1 200px;
+	margin: 20px;
+}
+
+/*styling footer content*/
+.footer-column p {
+	font-size: 16px;
+	line-height: 1.6;
+	font-family: "customFont";
+}
+
+.footer-column h4 {
+	font-weight: normal;
+	color: rgba(0, 0, 0, 0.5);
+	font-family: "customFont";
+}
+
+/*tablet*/
+@media (max-width: 768px) {
+	.footer-column{
+		flex: 1 1 45%;
+	}
+}
+
+/*mobile*/
+@media (max-width: 480px) {
+	.footer-column{
+		flex: 1 1 100%;
+	}
+}
+
+/*allows the content to reach edges of viewport*/
+body {
+	margin: 0;
+	padding: 0;
+}
